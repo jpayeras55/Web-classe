@@ -1,29 +1,82 @@
+:root {
+    --primari: #6a0dad;   /* Morado vibrante */
+    --secundari: #2ecc71; /* Verde esmeralda */
+    --gris: #dfe9f3;      /* Gris claro para bordes */
+    --blanc: #ffffff;
+    --negre: #212121;
+}
 
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,
-initial-scale=1.0">
-<title>Formació online</title>
-<link rel="stylesheet" href="css/styles.css">
-</head>
 html {
-font-size: 62.5%;
+    font-size: 62.5%; /* Facilita usar rem (1rem = 10px) */
+    box-sizing: border-box;
 }
-body {
-font-size: 16px;
-font-family: 'Roboto', sans-serif;
-}
-.titol {
-color: #1750a1;
-text-align: center;
-font-size: 3.8rem;
-}
-.titol span {
-color: #2e9e5b;
-font-size: 2rem;
+
+*, *:before, *:after {
+    box-sizing: inherit;
 }
 
 body {
-background-color: blue;
-color: white;
+    font-size: 1.6rem; /* Equivale a 16px */
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--blanc);
+    color: var(--negre);
+    margin: 0;
+}
+
+/* Utilitats */
+.contenidor {
+    max-width: 120rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.bg-primari {
+    background-color: var(--primari);
+}
+
+/* Capçalera */
+.titol {
+    text-align: center;
+    font-size: 3.8rem;
+    color: var(--primari);
+}
+
+.titol span {
+    font-size: 2rem;
+    color: var(--secundari);
+}
+
+/* Navegació */
+.navegacio-principal {
+    display: flex;
+    justify-content: space-around;
+    background-color: var(--primari);
+}
+
+.navegacio-principal a {
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 1.5rem 2rem;
+    transition: background-color 0.3s ease;
+}
+
+.navegacio-principal a:hover,
+.navegacio-principal a.actiu {
+    background-color: var(--secundari);
+    color: var(--negre); /* Texto oscuro para que se lea bien sobre el verde */
+}
+
+/* Contingut */
+main h2 {
+    color: var(--secundari);
+    font-size: 2.8rem;
+}
+
+footer {
+    border-top: 1px solid var(--gris);
+    margin-top: 4rem;
+    padding: 2rem 0;
+    text-align: center;
 }
